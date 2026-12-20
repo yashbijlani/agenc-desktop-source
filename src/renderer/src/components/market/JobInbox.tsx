@@ -26,14 +26,23 @@ export function JobInbox({
   return (
     <section className="market-section" aria-label="Job inbox">
       <h3>Job inbox</h3>
-      {actions.map((row) => (
+      {actions.map((row) => {
+        const due = row.dueAt != null ? new Date(row.dueAt) : null;
+        const dueValid = due !== null && !Number.isNaN(due.valueOf());
+        const dueIso = dueValid ? due.toISOString() : null;
+        return (
         <article className="market-need" key={row.id}>
           <div className="market-need-main">
             <strong>{row.title}</strong>
             <span>
               {labels[row.event]}
-              {row.dueAt != null &&
-                " · " + new Date(row.dueAt).toLocaleString()}
+              {dueValid && " · " + due.toLocaleString()}
+              {dueIso !== null && (
+                <> · <time dateTime={dueIso} tabIndex={0}
+                  title={`Exact due time ${dueIso} UTC`} aria-label={`Exact due time ${dueIso} UTC`}>
+                  {dueIso} UTC
+                </time></>
+              )}
             </span>
             {row.stage !== "new" && (
               <small>
@@ -60,7 +69,8 @@ export function JobInbox({
             </div>
           </div>
         </article>
-      ))}
+        );
+      })}
       <ActionError error={action.error} detail={action.detail} />
     </section>
   );
