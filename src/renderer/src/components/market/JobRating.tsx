@@ -78,7 +78,12 @@ export function JobRating({ quote, actualStars, reputation, onQuote, onRate, onR
       : <form className="market-inquiry-form" onSubmit={e => { e.preventDefault(); onReview(stars, text.trim()); }}>
         <label className="market-field market-field-row">Review stars <MarketSelect ariaLabel="Review stars" value={String(stars)}
           options={STAR_CHOICES} onChange={value => setStars(Number(value))} /></label>
-        <label className="market-field">Public review <textarea className="market-textarea" maxLength={2000} value={text} onChange={e => setText(e.target.value)}/></label>
+        <label className="market-field">Public review <textarea className="market-textarea" maxLength={2000} value={text}
+          aria-describedby="job-review-remaining" onChange={e => setText(e.target.value)}/></label>
+        {/* Associated with the textarea above, but not a live region: screen readers can read it without hearing every keystroke. */}
+        <p className="market-muted" id="job-review-remaining" aria-live="off">
+          {2000 - text.length} {2000 - text.length === 1 ? "character" : "characters"} remaining
+        </p>
         <p className="market-muted">{PUBLIC_REVIEW_LINE}</p>
         <div className="market-actions">
           <button type="submit" className="market-button market-button-primary" disabled={!text.trim()}>Sign and publish creator review</button>
