@@ -76,6 +76,11 @@ export function UpdateSettings({ state, busy, error, appVersion, hasActiveWork,
           <span className="app-updates-status-title">{statusLabel}</span>
           {available && <span className="app-updates-version">Version {state.availableVersion}</span>}
         </div>
+        {checkedDate !== null && !Number.isNaN(checkedDate.valueOf()) && (
+          <p className="app-updates-hint">
+            Last checked <time dateTime={checkedDate.toISOString()}>{checkedDate.toLocaleString()}</time>
+          </p>
+        )}
         {explanation !== null && (
           <p className="app-updates-message" aria-live="polite">{explanation}</p>
         )}
